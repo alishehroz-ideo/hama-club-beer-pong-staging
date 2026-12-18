@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The game itself: the client's own page (source/index.html: their canvas, nav buttons, BGM panel and result dialog,
+     their stylesheet and their game.js, copied in at build time by vite.gamebull.config.ts, unchanged, plus
+     gb/client-hooks.js after their game.js), then the GameBull shell. Loaded by index.html in a frame filling the page
+     (their canvas fills it). -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HAMA CLUB • 30秒ランキング</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="game.css?v=1">
+  <script type="module" crossorigin src="./gb/app-D4kTAvNZ.js"></script>
+  <link rel="modulepreload" crossorigin href="./gb/nozoom-V6rT4_xN.js">
+  <link rel="stylesheet" crossorigin href="./gb/app-D6EmyhzR.css">
+</head>
+<body>
+<canvas aria-label="上にドラッグして投球。最初の投球から30秒、最大20球の合計点でランキングに挑戦"></canvas>
+<nav><button id="rank" aria-label="ランキング" title="ランキング"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 1h10"/></svg><span>ランキング</span></button><button id="music" title="BGM" aria-label="BGM"><svg viewBox="0 0 24 24"><path d="M8 17V6L20 3V15M8 9L20 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/><path id="musicSlash" d="M3 3L21 21" stroke="#ff8899" stroke-width="3"/></svg></button><button id="sound" aria-label="効果音" title="効果音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="white"/><path id="wave"/></svg></button></nav>
+<section id="mix" hidden aria-label="BGM設定">
+<div><b>♫　Blue Current</b><button id="closeMix" aria-label="閉じる">×</button></div>
+<label for="vol">BGM音量 <output id="volText"></output></label>
+<input id="vol" type="range" min="0" max="100">
+<div><button id="preview">試聴</button><button id="onoff">BGMをオフ</button></div>
+<div id="mixHint"></div></section>
+<dialog><small></small><h1></h1><p></p><div id="list"></div><div id="warn"></div><button id="go"></button><button id="sub"></button></dialog>
+<script src="game.js?v=1"></script><script src="gb/client-hooks.js?v=1"></script>
+<div id="gb-root"></div>
+</body>
+</html>
